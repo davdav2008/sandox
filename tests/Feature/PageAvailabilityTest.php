@@ -14,8 +14,6 @@ class PageAvailabilityTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('CSV Intelligence Portal');
         $this->get('/features')->assertOk()->assertSee('Feature studio');
-        $this->get('/roadmap')->assertOk()->assertSee('Delivery horizon');
-        $this->get('/showcase')->assertOk()->assertSee('What this project demonstrates');
     }
 
     public function test_authenticated_pages_redirect_guests(): void
@@ -34,6 +32,5 @@ class PageAvailabilityTest extends TestCase
         $this->actingAs($user)->get('/profile')->assertOk();
         $this->actingAs($user)->get('/admin/csv')->assertOk()->assertSee('Expected CSV Format');
         $this->actingAs($user)->get('/csv-data')->assertOk()->assertSee('CSV Data Table');
-        $this->actingAs($user)->get('/showcase')->assertOk()->assertSee('What this project demonstrates');
     }
 }

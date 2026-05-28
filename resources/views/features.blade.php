@@ -157,7 +157,7 @@
                 </div>
             </section>
 
-            <p class="mt-10 text-center text-sm text-slate-500">Want the engineering receipts? <a href="{{ route('showcase') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Open the showcase →</a></p>
+            <p class="mt-10 text-center text-sm text-slate-500">Need to act on this now? <a href="{{ route('dashboard') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Open your dashboard →</a></p>
         </main>
     </div>
 </body>

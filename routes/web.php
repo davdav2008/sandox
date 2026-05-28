@@ -23,13 +23,13 @@ Route::get('/', function () {
             ],
             [
                 'title' => 'What ships next',
-                'body' => 'A transparent horizon of analytics, presets, and import diagnostics you can react to early.',
+                'body' => 'A transparent view of import, exploration, and quality capabilities you can rely on today.',
                 'gradient' => 'from-amber-500 to-orange-600',
-                'href' => route('roadmap'),
-                'cta' => 'Open roadmap',
+                'href' => route('features'),
+                'cta' => 'Explore features',
             ],
         ],
-        'roadmapPreview' => [
+        'capabilityPreview' => [
             ['label' => 'Analytics overview', 'momentum' => 72],
             ['label' => 'Saved table presets', 'momentum' => 54],
             ['label' => 'Import quality insights', 'momentum' => 41],
@@ -75,92 +75,6 @@ Route::get('/features', function () {
         ],
     ]);
 })->name('features');
-
-Route::get('/roadmap', function () {
-    return view('roadmap', [
-        'roadmapItems' => [
-            [
-                'title' => 'Analytics overview',
-                'detail' => 'Add KPI widgets (total rows, categories, date ranges) to improve at-a-glance reporting.',
-                'status' => 'committed',
-                'horizon' => 'Near term',
-                'impact' => 'High',
-                'spark' => 'Turns the grid into a briefing room.',
-            ],
-            [
-                'title' => 'Saved table presets',
-                'detail' => 'Allow users to save and restore common filters/sorts for faster repeated analysis.',
-                'status' => 'planned',
-                'horizon' => 'Mid term',
-                'impact' => 'Medium',
-                'spark' => 'Repeatable workflows without macros.',
-            ],
-            [
-                'title' => 'Import quality insights',
-                'detail' => 'Surface row-level error summaries and validation trends after each upload.',
-                'status' => 'exploring',
-                'horizon' => 'Research',
-                'impact' => 'High',
-                'spark' => 'Makes messy files legible at a glance.',
-            ],
-        ],
-    ]);
-})->name('roadmap');
-
-Route::get('/showcase', function () {
-    return view('showcase', [
-        'layers' => [
-            [
-                'title' => 'Request boundary',
-                'tagline' => 'Reject bad shapes before they touch your domain.',
-                'practice' => 'Form Request validation with clear constraints',
-                'path' => 'app/Http/Requests · FormRequest',
-                'panel' => 'from-emerald-600 to-teal-800',
-                'chip' => 'bg-emerald-100 text-emerald-900 ring-emerald-200',
-            ],
-            [
-                'title' => 'Application services',
-                'tagline' => 'Keep controllers thin; let services own the import story.',
-                'practice' => 'Service Layer + DTOs for CSV imports',
-                'path' => 'app/Services · DTOs',
-                'panel' => 'from-teal-600 to-cyan-800',
-                'chip' => 'bg-teal-100 text-teal-900 ring-teal-200',
-            ],
-            [
-                'title' => 'Persistence intelligence',
-                'tagline' => 'Let the model layer speak in domain terms, not SQL soup.',
-                'practice' => 'Eloquent casts/scopes and relation-driven querying',
-                'path' => 'app/Models · scopes & casts',
-                'panel' => 'from-indigo-600 to-blue-800',
-                'chip' => 'bg-indigo-100 text-indigo-900 ring-indigo-200',
-            ],
-            [
-                'title' => 'Reactive surface',
-                'tagline' => 'Ship table UX that feels instant without SPA overhead.',
-                'practice' => 'Livewire reactive search/filter/sort UX',
-                'path' => 'app/Livewire · full-page & nested components',
-                'panel' => 'from-violet-600 to-purple-800',
-                'chip' => 'bg-violet-100 text-violet-900 ring-violet-200',
-            ],
-            [
-                'title' => 'Integrity trail',
-                'tagline' => 'Treat uploads like evidence—fingerprinted and comparable.',
-                'practice' => 'SHA-256 based file immutability & change detection',
-                'path' => 'storage · hash columns',
-                'panel' => 'from-amber-500 to-orange-700',
-                'chip' => 'bg-amber-100 text-amber-950 ring-amber-200',
-            ],
-            [
-                'title' => 'Confidence net',
-                'tagline' => 'Lock the story with tests that mirror real user flows.',
-                'practice' => 'Feature + Unit + Livewire tests for confidence',
-                'path' => 'tests/Feature · tests/Unit',
-                'panel' => 'from-rose-600 to-fuchsia-800',
-                'chip' => 'bg-rose-100 text-rose-900 ring-rose-200',
-            ],
-        ],
-    ]);
-})->name('showcase');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

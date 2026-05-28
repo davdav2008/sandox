@@ -23,10 +23,10 @@
                     <h4 class="text-lg font-semibold text-slate-800">{{ __('Dynamic Data Table') }}</h4>
                     <p class="mt-2 text-sm text-slate-600">{{ __('Reactive filtering, searching, sorting and source-file awareness.') }}</p>
                 </a>
-                <a href="{{ route('showcase') }}" class="block rounded-xl bg-white shadow-sm border border-slate-200 p-5 hover:shadow-md transition">
+                <a href="{{ route('features') }}" class="block rounded-xl bg-white shadow-sm border border-slate-200 p-5 hover:shadow-md transition">
                     <p class="text-sm text-slate-500">{{ __('CV Focus') }}</p>
-                    <h4 class="text-lg font-semibold text-slate-800">{{ __('Modern Practices') }}</h4>
-                    <p class="mt-2 text-sm text-slate-600">{{ __('In-app summary of up-to-date Laravel and PHP engineering practices.') }}</p>
+                    <h4 class="text-lg font-semibold text-slate-800">{{ __('Feature Studio') }}</h4>
+                    <p class="mt-2 text-sm text-slate-600">{{ __('Interactive breakdown of ingest, exploration, and quality capabilities.') }}</p>
                 </a>
             </div>
         </div>

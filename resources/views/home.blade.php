@@ -17,7 +17,6 @@
                 <a href="{{ route('home') }}" class="text-lg font-semibold tracking-tight">CSV Intelligence Portal</a>
                 <nav class="flex items-center gap-5 text-sm font-medium text-slate-600">
                     <a href="{{ route('features') }}" class="transition hover:text-slate-900">Features</a>
-                    <a href="{{ route('roadmap') }}" class="transition hover:text-slate-900">Roadmap</a>
                     @auth
                         <a href="{{ route('dashboard') }}" class="rounded-md bg-indigo-600 px-3 py-2 text-white shadow-sm transition hover:bg-indigo-500">Dashboard</a>
                     @else
@@ -109,13 +108,13 @@
                 <div class="grid gap-0 md:grid-cols-[1.1fr,0.9fr]">
                     <div class="p-6 md:p-8">
                         <h3 class="text-xl font-semibold tracking-tight">Plan with confidence</h3>
-                        <p class="mt-2 text-sm text-slate-600 md:text-base">Momentum bars are directional hints, not commitments—pair them with the interactive roadmap to rehearse priorities.</p>
-                        <a href="{{ route('roadmap') }}" class="mt-6 inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">Explore the roadmap</a>
+                        <p class="mt-2 text-sm text-slate-600 md:text-base">Capability bars show where the product is strongest right now for day-to-day CSV workflows.</p>
+                        <a href="{{ route('features') }}" class="mt-6 inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">Explore features</a>
                     </div>
                     <div class="relative border-t border-slate-100 bg-slate-50/80 p-6 md:border-l md:border-t-0 md:p-8">
-                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Horizon pulse</p>
+                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Capability pulse</p>
                         <ul class="mt-4 space-y-4">
-                            @foreach($roadmapPreview as $row)
+                            @foreach($capabilityPreview as $row)
                                 <li>
                                     <div class="flex items-center justify-between gap-3 text-sm font-medium text-slate-800">
                                         <span>{{ $row['label'] }}</span>

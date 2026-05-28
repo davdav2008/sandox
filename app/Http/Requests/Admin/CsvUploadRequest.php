@@ -9,7 +9,6 @@ use Illuminate\Validation\Rule;
 
 class CsvUploadRequest extends FormRequest
 {
-    #[\Override]
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -18,7 +17,6 @@ class CsvUploadRequest extends FormRequest
     /**
      * @return array<string, array<int, string>|string>
      */
-    #[\Override]
     public function rules(): array
     {
         return [

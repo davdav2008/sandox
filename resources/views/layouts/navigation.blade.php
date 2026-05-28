@@ -18,12 +18,6 @@
                     <x-nav-link :href="route('features')" :active="request()->routeIs('features')">
                         {{ __('Features') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('roadmap')" :active="request()->routeIs('roadmap')">
-                        {{ __('Roadmap') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('showcase')" :active="request()->routeIs('showcase')">
-                        {{ __('Showcase') }}
-                    </x-nav-link>
                     @auth
                         <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                             {{ __('Dashboard') }}
@@ -99,12 +93,6 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('features')" :active="request()->routeIs('features')">
                 {{ __('Features') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('roadmap')" :active="request()->routeIs('roadmap')">
-                {{ __('Roadmap') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('showcase')" :active="request()->routeIs('showcase')">
-                {{ __('Showcase') }}
             </x-responsive-nav-link>
             @auth
                 <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">

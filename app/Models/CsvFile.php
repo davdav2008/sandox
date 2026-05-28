@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['filename', 'path', 'hash', 'headers', 'row_count', 'uploaded_at'])]
 class CsvFile extends Model
 {
-    #[\Override]
     protected function casts(): array
     {
         return [

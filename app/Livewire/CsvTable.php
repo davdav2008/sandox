@@ -90,7 +90,6 @@ class CsvTable extends Component
         return $legacy !== '' ? $legacy : '—';
     }
 
-    #[\Override]
     public function render()
     {
         $files = CsvFile::query()

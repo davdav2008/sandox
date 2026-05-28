@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['csv_file_id', 'name', 'email', 'category', 'amount', 'date', 'row_data'])]
 class CsvData extends Model
 {
-    #[\Override]
     protected function casts(): array
     {
         return [

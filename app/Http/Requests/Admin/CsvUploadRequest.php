@@ -9,6 +9,7 @@ use Illuminate\Validation\Rule;
 
 class CsvUploadRequest extends FormRequest
 {
+    #[\Override]
     public function authorize(): bool
     {
         return $this->user() !== null;
@@ -17,6 +18,7 @@ class CsvUploadRequest extends FormRequest
     /**
      * @return array<string, array<int, string>|string>
      */
+    #[\Override]
     public function rules(): array
     {
         return [
@@ -25,7 +27,7 @@ class CsvUploadRequest extends FormRequest
                 'file',
                 'extensions:csv',
                 'mimetypes:text/csv,text/plain,text/comma-separated-values,application/csv,application/vnd.ms-excel',
-                'max:5120',
+                'max:102400',
                 Rule::file()->types(['csv']),
                 function (string $attribute, mixed $value, \Closure $fail): void {
                     if (! $value instanceof UploadedFile) {
@@ -49,7 +51,10 @@ class CsvUploadRequest extends FormRequest
                         return;
                     }
 
-                    $firstLine = strtok($sample, "\r\n") ?: '';
+                    $firstLine = $sample
+                        |> (fn (string $content): array => preg_split('/\R/u', $content, 2) ?: [])
+                        |> array_first(...);
+                    $firstLine = is_string($firstLine) ? $firstLine : '';
                     if (! str_contains($firstLine, ',')) {
                         $fail('The csv file must contain comma-separated values.');
                     }

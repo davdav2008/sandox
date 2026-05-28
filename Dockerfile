@@ -1,4 +1,4 @@
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 # Arguments defined in docker-compose.yml
 ARG user
@@ -37,6 +37,7 @@ WORKDIR /var/www
 
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 
 USER $user
 

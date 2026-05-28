@@ -26,6 +26,7 @@
                         <div>
                             <x-input-label for="csv_file" :value="__('CSV File')" />
                             <input id="csv_file" class="block mt-1 w-full" type="file" name="csv_file" accept=".csv,text/csv" required />
+                            <p class="mt-1 text-xs text-slate-500">Maximum file size: 100 MB.</p>
                             <x-input-error :messages="$errors->get('csv_file')" class="mt-2" />
                         </div>
 

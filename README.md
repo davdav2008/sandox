@@ -3,21 +3,23 @@
 - Docker
 - Docker Compose
 
-## Setup
+## Quick Start (one command)
+
+Run this from the project root:
 
 ```bash
-cp .env.example .env
-docker compose up -d --build
-docker compose exec -T app composer install --no-interaction
-docker compose exec -T app php artisan key:generate
-docker compose exec -T app php artisan migrate
+sh ./up.sh
 ```
 
-## Up
+This script does all required setup:
 
-```bash
-docker compose up -d
-```
+- creates `.env` from `.env.example` (if missing)
+- builds and starts containers
+- installs Composer dependencies
+- generates app key
+- runs database migrations
+- installs frontend dependencies
+- runs TypeScript validation (`yarn typecheck`)
 
 ## App URLs
 
@@ -26,7 +28,15 @@ http://localhost:8000
 http://localhost:5173
 ```
 
-## Logs
+## Daily Commands
+
+### Start services
+
+```bash
+docker compose up -d
+```
+
+### View logs
 
 ```bash
 docker compose logs -f app
@@ -34,29 +44,26 @@ docker compose logs -f nginx
 docker compose logs -f vite
 ```
 
-## Tests
+### Run tests
 
 ```bash
 docker compose run --rm app php artisan test
 ```
 
-## Down
+### Run TypeScript check
+
+```bash
+docker compose exec -T vite sh -lc "yarn typecheck"
+```
+
+### Stop services
 
 ```bash
 docker compose down
 ```
 
-## Stop frontend dev server
-
-```bash
-# Vite runs inside Docker as `vite` service
-docker compose stop vite
-```
-
-## Down (remove volumes)
+### Stop and remove volumes
 
 ```bash
 docker compose down -v
 ```
-# sandox
-# sandox

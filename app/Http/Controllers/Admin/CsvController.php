@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CsvUploadRequest;
 use App\Models\CsvFile;
 use App\Services\CsvImportService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CsvController extends Controller
@@ -17,7 +19,7 @@ class CsvController extends Controller
     private const MAX_RANDOM_COLUMNS = 12;
     private const MAX_GENERATED_ENTRIES = 2000000;
 
-    public function index()
+    public function index(): View
     {
         return view('admin.csv.index', [
             'recentFiles' => CsvFile::query()->latestUploads()->take(5)->get(),
@@ -25,7 +27,7 @@ class CsvController extends Controller
         ]);
     }
 
-    public function upload(CsvUploadRequest $request, CsvImportService $importService)
+    public function upload(CsvUploadRequest $request, CsvImportService $importService): RedirectResponse
     {
         $result = $importService->import($request->file('csv_file'));
 

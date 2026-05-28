@@ -2,22 +2,24 @@
 
 namespace App\Data;
 
-class CsvImportResult
+final readonly class CsvImportResult
 {
     public function __construct(
-        public readonly bool $imported,
-        public readonly string $message,
-        public readonly ?int $csvFileId = null,
-        public readonly int $rowCount = 0,
-        public readonly bool $changedFromPreviousUpload = false,
+        public bool $imported,
+        public string $message,
+        public ?int $csvFileId = null,
+        public int $rowCount = 0,
+        public bool $changedFromPreviousUpload = false,
     ) {
     }
 
+    #[\NoDiscard]
     public static function duplicate(string $message): self
     {
         return new self(imported: false, message: $message);
     }
 
+    #[\NoDiscard]
     public static function success(
         string $message,
         int $csvFileId,

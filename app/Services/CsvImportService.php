@@ -14,6 +14,7 @@ class CsvImportService
 {
     private const INSERT_CHUNK_SIZE = 1000;
 
+    #[\NoDiscard]
     public function import(UploadedFile $file): CsvImportResult
     {
         $hash = hash_file('sha256', $file->getRealPath());
@@ -73,7 +74,7 @@ class CsvImportService
                     'category' => $payload['category'],
                     'amount' => $payload['amount'],
                     'date' => $payload['date'],
-                    'row_data' => $rowData,
+                    'row_data' => json_encode($rowData, JSON_UNESCAPED_UNICODE),
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];
@@ -115,12 +116,15 @@ class CsvImportService
             return [];
         }
 
-        $values = array_map(
-            static fn (?string $value): string => trim(self::stripBom((string) $value)),
-            $row,
-        );
+        $values = $row
+            |> (fn (array $items): array => array_map(
+                static fn (?string $value): string => trim(self::stripBom((string) $value)),
+                $items,
+            ));
 
-        $hasMeaningfulContent = collect($values)->contains(static fn (string $value): bool => $value !== '');
+        $hasMeaningfulContent = $values
+            |> collect(...)
+            |> (fn ($items): bool => $items->contains(static fn (string $value): bool => $value !== ''));
 
         return $hasMeaningfulContent ? $values : [];
     }
